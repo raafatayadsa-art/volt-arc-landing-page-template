@@ -8,7 +8,7 @@ A standalone MAXSC marketing website adapted from the MIT-licensed Volt Arc land
 - Custom Three.js scene built around MAXSC operations: storage crates, shelf labels, QR/barcode tags, and a stock trolley.
 - GSAP number counters and reveal animations, with Lenis smooth scrolling.
 - Interactive globe with country selection and branch-list presentation.
-- Arabic marketing copy aligned with the MAXSC public-site content previously prepared in the MAXSC repository.
+- Arabic marketing copy aligned with the MAXSC public-site content prepared in the MAXSC repository.
 - Direct links to the official MAXSC app, plans, download, privacy page, and MAX CORE website.
 - Responsive layout and reduced-motion support.
 
@@ -20,14 +20,13 @@ The globe currently uses clearly labeled demonstration data. It is not a live cu
 
 ## Deploy
 
-Cloudflare Worker Builds should use:
-
 - Branch: `maxsc-brand-site`
-- Build command: `node --check worker.js && test -s index.html`
+- Worker: `maxsc-global-preview`
+- Build command: `node --check worker.js`
 - Deploy command: `npx wrangler@latest deploy --config wrangler.jsonc`
 - Root directory: `/`
 
-The Worker serves the root `index.html` as static assets. No application dependencies or database credentials are required.
+The Worker serves the public `index.html` from this branch and caches it briefly. No database credentials or application secrets are used.
 
 ## Upstream template
 
