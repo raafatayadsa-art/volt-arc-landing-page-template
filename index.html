@@ -264,42 +264,74 @@ function initHeroScene() {
 try { initHeroScene(); } catch(e) { console.warn('MAXSC 3D scene unavailable',e); }
 
 const demoCountries = {
- 'Saudi Arabia':{name:'المملكة العربية السعودية',count:3,branches:['الرياض','جدة','الخبر']},
- 'Egypt':{name:'مصر',count:2,branches:['القاهرة','الإسكندرية']},
- 'United Arab Emirates':{name:'الإمارات العربية المتحدة',count:1,branches:['دبي']},
- 'Kuwait':{name:'الكويت',count:1,branches:['مدينة الكويت']},
- 'Bahrain':{name:'البحرين',count:1,branches:['المنامة']}
+ 'Saudi Arabia':{code:'SA',name:'المملكة العربية السعودية',count:3,branches:[{name:'الرياض',lat:24.7136,lng:46.6753},{name:'جدة',lat:21.4858,lng:39.1925},{name:'الخبر',lat:26.2172,lng:50.1971}],center:{lat:24.7,lng:46.7}},
+ 'Egypt':{code:'EG',name:'مصر',count:2,branches:[{name:'القاهرة',lat:30.0444,lng:31.2357},{name:'الإسكندرية',lat:31.2001,lng:29.9187}],center:{lat:29.8,lng:30.5}},
+ 'United Arab Emirates':{code:'AE',name:'الإمارات العربية المتحدة',count:1,branches:[{name:'دبي',lat:25.2048,lng:55.2708}],center:{lat:24.5,lng:54.5}},
+ 'Kuwait':{code:'KW',name:'الكويت',count:1,branches:[{name:'مدينة الكويت',lat:29.3759,lng:47.9774}],center:{lat:29.3,lng:47.5}},
+ 'Bahrain':{code:'BH',name:'البحرين',count:1,branches:[{name:'المنامة',lat:26.2285,lng:50.5860}],center:{lat:26,lng:50.5}}
 };
+let selectedCountryName='Saudi Arabia';
+let globeInstance=null;
 function selectCountry(name){
- const d=demoCountries[name]||{name:name||'اختر دولة',count:0,branches:[]};
+ const d=demoCountries[name]||{code:'',name:name||'اختر دولة',count:0,branches:[],center:{lat:24,lng:38}};
+ selectedCountryName=name;
  document.getElementById('countryName').textContent=d.name;
  document.getElementById('branchCount').textContent=d.count;
- document.getElementById('branchList').innerHTML=d.branches.length?d.branches.map(b=>'<div class="branch-line"><span>'+b+'</span><span>فرع تجريبي</span></div>').join(''):'<div class="branch-line"><span>لا توجد بيانات عرض لهذه الدولة</span><span>—</span></div>';
+ document.getElementById('branchList').innerHTML=d.branches.length?d.branches.map(b=>'<div class="branch-line"><span>'+b.name+'</span><span>فرع تجريبي</span></div>').join(''):'<div class="branch-line"><span>لا توجد بيانات عرض لهذه الدولة</span><span>—</span></div>';
+ if(globeInstance){
+  globeInstance.pointsData(d.branches.map(b=>({...b,country:d.code})));
+  globeInstance.pointColor(()=> '#c6ff00').pointRadius(.34).pointAltitude(.055).pointLabel(p=>p.name);
+  globeInstance.polygonsData(countryFeatures);
+  globeInstance.polygonCapColor(f=>f.properties?.name===name?'rgba(198,255,0,.62)':'rgba(40,83,66,.26)');
+  globeInstance.polygonAltitude(f=>f.properties?.name===name?.065:.008);
+  globeInstance.pointOfView(d.center?{lat:d.center.lat,lng:d.center.lng,altitude:1.65}:{lat:25,lng:38,altitude:2.1},1100);
+  globeInstance.arcColor(route=>{
+   const active=route.srcCountry===d.code||route.dstCountry===d.code;
+   return active?['rgba(16,245,175,.94)','rgba(255,125,65,.94)']:['rgba(56,189,248,.14)','rgba(251,146,60,.14)'];
+  });
+ }
 }
+const HUBS=[
+ ['SA','الرياض',24.7136,46.6753],['AE','دبي',25.2048,55.2708],['EG','القاهرة',30.0444,31.2357],
+ ['KW','الكويت',29.3754,47.9775],['QA','الدوحة',25.2854,51.531],['JO','عمّان',31.9454,35.9284],
+ ['TR','إسطنبول',41.0082,28.9784],['MA','الدار البيضاء',33.5731,-7.5898],['GB','لندن',51.5072,-.1276],
+ ['DE','فرانكفورت',50.1109,8.6821],['FR','باريس',48.8566,2.3522],['US','نيويورك',40.7128,-74.006],
+ ['SG','سنغافورة',1.3521,103.8198],['IN','مومباي',19.076,72.8777],['AU','سيدني',-33.8688,151.2093]
+];
+const LINKS=[['SA','AE'],['SA','EG'],['SA','KW'],['SA','QA'],['SA','JO'],['SA','GB'],['SA','DE'],['SA','SG'],['AE','IN'],['AE','SG'],['AE','GB'],['AE','AU'],['AE','TR'],['EG','TR'],['EG','FR'],['EG','MA'],['EG','GB'],['TR','DE'],['DE','GB'],['DE','US'],['GB','US'],['FR','US'],['FR','MA'],['US','SG'],['IN','SG'],['SG','AU'],['QA','GB'],['KW','TR']];
+const hubMap=new Map(HUBS.map(h=>[h[0],h]));
+const routes=LINKS.map(([a,b])=>{const s=hubMap.get(a),d=hubMap.get(b);return{srcCountry:a,dstCountry:b,startLat:s[2],startLng:s[3],endLat:d[2],endLng:d[3],weight:1};});
+let countryFeatures=[];
 try {
  const globeEl=document.getElementById('globalGlobe');
  const globe=Globe()(globeEl)
-   .backgroundColor('rgba(0,0,0,0)')
-   .showAtmosphere(true).atmosphereColor('#b6f46b').atmosphereAltitude(.16)
-   .globeImageUrl('https://unpkg.com/three-globe/example/img/earth-night.jpg')
-   .bumpImageUrl('https://unpkg.com/three-globe/example/img/earth-topology.png')
-   .polygonAltitude(f=>String(f.id)==='682'?.075:.012)
-   .polygonCapColor(f=>String(f.id)==='682'?'rgba(198,255,0,.72)':'rgba(105,150,125,.17)')
-   .polygonSideColor(()=> 'rgba(198,255,0,.12)')
-   .polygonStrokeColor(()=> 'rgba(198,255,0,.48)')
-   .onPolygonClick(f=>selectCountry(f.properties?.name||''));
- const points=[
-  {lat:24.7136,lng:46.6753,name:'الرياض'},{lat:21.4858,lng:39.1925,name:'جدة'},{lat:26.2172,lng:50.1971,name:'الخبر'},
-  {lat:30.0444,lng:31.2357,name:'القاهرة'},{lat:31.2001,lng:29.9187,name:'الإسكندرية'},
-  {lat:25.2048,lng:55.2708,name:'دبي'},{lat:29.3759,lng:47.9774,name:'الكويت'},{lat:26.2285,lng:50.5860,name:'المنامة'}
- ];
- globe.pointsData(points).pointLat('lat').pointLng('lng').pointColor(()=> '#c6ff00').pointAltitude(.035).pointRadius(.28).pointLabel(d=>d.name);
+  .backgroundColor('rgba(0,0,0,0)')
+  .showAtmosphere(true).atmosphereColor('#38bdf8').atmosphereAltitude(.18)
+  .globeImageUrl('https://unpkg.com/three-globe/example/img/earth-night.jpg')
+  .bumpImageUrl('https://unpkg.com/three-globe/example/img/earth-topology.png')
+  .polygonsTransitionDuration(450)
+  .polygonCapColor(f=>f.properties?.name===selectedCountryName?'rgba(198,255,0,.62)':'rgba(40,83,66,.26)')
+  .polygonSideColor(()=> 'rgba(16,245,175,.08)')
+  .polygonStrokeColor(()=> 'rgba(56,189,248,.42)')
+  .polygonAltitude(f=>f.properties?.name===selectedCountryName?.065:.008)
+  .onPolygonClick(f=>selectCountry(f.properties?.name||''))
+  .arcsData(routes)
+  .arcStartLat('startLat').arcStartLng('startLng').arcEndLat('endLat').arcEndLng('endLng')
+  .arcColor(d=>d.srcCountry==='SA'||d.dstCountry==='SA'?['rgba(16,245,175,.75)','rgba(255,125,65,.75)']:['rgba(16,245,175,.28)','rgba(255,125,65,.28)'])
+  .arcAltitudeAutoScale(.28).arcStroke(.48).arcDashLength(.42).arcDashGap(2.2).arcDashAnimateTime(2300)
+  .arcsTransitionDuration(500);
+ globeInstance=globe;
+ globe.pointsData(demoCountries['Saudi Arabia'].branches.map(b=>({...b,country:'SA'}))).pointLat('lat').pointLng('lng').pointColor(()=> '#c6ff00').pointAltitude(.055).pointRadius(.34).pointLabel(p=>p.name);
  fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json')
-  .then(r=>r.json()).then(world=>{const countries=feature(world,world.objects.countries).features;globe.polygonsData(countries).polygonLabel(f=>f.properties?.name||'');});
+  .then(r=>r.json()).then(world=>{
+   countryFeatures=feature(world,world.objects.countries).features;
+   globe.polygonsData(countryFeatures);
+   selectCountry(selectedCountryName);
+  });
  const resizeGlobe=()=>globe.width(globeEl.clientWidth).height(globeEl.clientHeight);
  resizeGlobe();new ResizeObserver(resizeGlobe).observe(globeEl);
  globe.pointOfView({lat:25,lng:38,altitude:2.1},1200);
- globe.controls().autoRotate=!reduce;globe.controls().autoRotateSpeed=.42;
+ globe.controls().autoRotate=!reduce;globe.controls().autoRotateSpeed=.38;
  globe.controls().enableDamping=true;
 } catch(e) { console.warn('MAXSC globe unavailable',e); }
 </script>
