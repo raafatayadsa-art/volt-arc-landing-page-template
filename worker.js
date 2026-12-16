@@ -1,5 +1,5 @@
 const SOURCE_URL = "https://raw.githubusercontent.com/raafatayadsa-art/volt-arc-landing-page-template/maxsc-brand-site/index.html";
-const CACHE_KEY = new Request("https://maxsc-global-preview-cache.invalid/index.html");
+const CACHE_KEY = new Request("https://maxsc-global-preview-cache.invalid/index.html?rev=97bcdffe");
 
 async function serveSite(request, env, ctx) {
   const url = new URL(request.url);
