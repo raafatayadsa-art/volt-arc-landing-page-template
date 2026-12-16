@@ -283,7 +283,7 @@ function selectCountry(name){
   globeInstance.pointColor(()=> '#c6ff00').pointRadius(.34).pointAltitude(.055).pointLabel(p=>p.name);
   globeInstance.polygonsData(countryFeatures);
   globeInstance.polygonCapColor(f=>f.properties?.name===name?'rgba(198,255,0,.62)':'rgba(40,83,66,.26)');
-  globeInstance.polygonAltitude(f=>f.properties?.name===name?.065:.008);
+  globeInstance.polygonAltitude(f=>f.properties?.name === name ? 0.065 : 0.008);
   globeInstance.pointOfView(d.center?{lat:d.center.lat,lng:d.center.lng,altitude:1.65}:{lat:25,lng:38,altitude:2.1},1100);
   globeInstance.arcColor(route=>{
    const active=route.srcCountry===d.code||route.dstCountry===d.code;
@@ -313,7 +313,7 @@ try {
   .polygonCapColor(f=>f.properties?.name===selectedCountryName?'rgba(198,255,0,.62)':'rgba(40,83,66,.26)')
   .polygonSideColor(()=> 'rgba(16,245,175,.08)')
   .polygonStrokeColor(()=> 'rgba(56,189,248,.42)')
-  .polygonAltitude(f=>f.properties?.name===selectedCountryName?.065:.008)
+  .polygonAltitude(f=>f.properties?.name === selectedCountryName ? 0.065 : 0.008)
   .onPolygonClick(f=>selectCountry(f.properties?.name||''))
   .arcsData(routes)
   .arcStartLat('startLat').arcStartLng('startLng').arcEndLat('endLat').arcEndLng('endLng')
