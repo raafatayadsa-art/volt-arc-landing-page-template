@@ -75,7 +75,7 @@ footer{padding:65px 0 25px;border-top:1px solid var(--line);background:#080b0b}.
 </section>
 
 <section class="shell" id="showcase">
-<div class="section-top reveal"><div><span class="eyebrow">BUILT FOR THE FLOOR</span><h2 class="display">شوف MAXSC<br><span class="lime">وهو شغال.</span></h2></div><p>استكشف مسارات العمل الأساسية من خلال مشاهد توضيحية مستوحاة من واجهة التطبيق وأدوات التشغيل.</p></div>
+<div class="section-top reveal"><div><span class="eyebrow">BUILT FOR THE FLOOR</span><h2 class="display">شوف MAXSC<br><span class="lime">وهو شغال.</span></h2></div><p>استكشف مسارات العمل الأساسية من خلال مشاهد توضيحية مستوحاة من واجهة التطبيق وأدوات التشغيل. الأرقام داخل هذه المشاهد أمثلة بصرية وليست بيانات تشغيل فعلية.</p></div>
 <div class="showcase reveal">
 <div class="showcase-list" role="tablist" aria-label="مشاهد MAXSC">
 <button class="showcase-tab active" data-view="expiry" role="tab" aria-selected="true"><small>01 / EXPIRY</small><strong>متابعة الصلاحية</strong><p>الدفعات وتواريخ الانتهاء ومناطق التخزين.</p></button>
@@ -84,7 +84,7 @@ footer{padding:65px 0 25px;border-top:1px solid var(--line);background:#080b0b}.
 </div>
 <div class="showcase-stage">
 <div class="stage-grid"></div><div class="product-scene"><article class="product-card" id="productCard">
-<div class="product-card-head"><span>MAXSC · WORKSPACE</span><span class="live-pill">● LIVE OVERVIEW</span></div>
+<div class="product-card-head"><span>MAXSC · WORKSPACE</span><span class="live-pill">● DEMO PREVIEW</span></div>
 <h3 id="productTitle">متابعة الصلاحية بوضوح</h3><p id="productText">تابع الدفعات وتواريخ الانتهاء ومناطق التخزين، واعرف ما يحتاج إلى إجراء.</p>
 <div id="productRows">
 <div class="product-row"><span class="product-icon">◷</span><div><strong>منتجات تحتاج متابعة</strong><small>دفعات قريبة من تاريخ الانتهاء</small></div><em>08</em></div>
@@ -195,7 +195,7 @@ document.querySelectorAll('[data-count]').forEach(el => countObserver.observe(el
 const scenes = {
  expiry: { title:'متابعة الصلاحية بوضوح', text:'تابع الدفعات وتواريخ الانتهاء ومناطق التخزين، واعرف ما يحتاج إلى إجراء.', rows:[['◷','منتجات تحتاج متابعة','دفعات قريبة من تاريخ الانتهاء','08'],['▤','منطقة التخزين','آخر مراجعة اليوم','OK'],['✓','ملصقات الصلاحية','جاهزة للطباعة','24']] },
  stock: { title:'جرد أسرع وقرارات أدق', text:'راجع الكميات بالباركود، وسجّل الفروقات، واحتفظ بسجل واضح لكل عملية جرد.', rows:[['▦','أصناف تمت مراجعتها','مطابقة مع سجل المخزون','126'],['⌕','مسح الباركود','بحث مباشر عن المنتج','ON'],['✓','مراجعة الفروقات','تم حفظ نتيجة الجرد','03']] },
- access: { title:'فريق وصلاحيات منظمة', text:'وزّع الأدوار على فريق العمل، واربط الصلاحيات بالفرع، وتابع الأنشطة من مكان واحد.', rows:[['♙','أعضاء الفريق','حسب دور كل مستخدم','12'],['⌑','مستويات الوصول','مدير · مشرف · موظف','03'],['✓','سجل العمليات','مراجعة الأنشطة والتغييرات','LIVE']] }
+ access: { title:'فريق وصلاحيات منظمة', text:'وزّع الأدوار على فريق العمل، واربط الصلاحيات بالفرع، وتابع الأنشطة من مكان واحد.', rows:[['♙','أعضاء الفريق','حسب دور كل مستخدم','12'],['⌑','مستويات الوصول','مدير · مشرف · موظف','03'],['✓','سجل العمليات','مراجعة الأنشطة والتغييرات','SAMPLE']] }
 };
 function setShowcase(key) {
  const s = scenes[key]; if (!s) return;
